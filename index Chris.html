@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis tarjetas favoritas</title>
+<meta name="claude:search" content="Página de recurso con las tarjetas de crédito favoritas de Chris Chiong: para empezar a construir crédito, personales y de negocio, más las que no usaría. Se desliza tarjeta por tarjeta para ver para qué sirve cada una, con secciones desplegables, y termina con un botón para agendar una sesión 1:1. Estilo minimalista negro con dorado, tipo carrusel de tarjetas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#ece9e2;--soft:rgba(236,233,226,.62);--line:rgba(236,233,226,.12);--panel:#141312;--gold:#d4a94e;--goldg:linear-gradient(90deg,#b8893a,#f1dfa8 50%,#c9973a)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0}
+.g{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.06em}
+.band{padding-block:clamp(36px,6vw,72px);padding-inline:max(5vw,18px)}
+.wrap{max-width:760px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{text-align:center;padding-bottom:12px}
+header .who{font-size:13px;color:var(--soft);margin:0 0 18px;letter-spacing:-.01em}
+header h1{font-size:clamp(38px,7vw,56px)}
+header p.lead{margin:16px auto 0;max-width:30em;color:var(--soft);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:500;transition:.2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+</style>
+<header class="band">
+  <div class="wrap">
+    <p class="who">Chris Chiong · Crédito a tu favor</p>
+    <h1>Mis tarjetas <span class="g">favoritas</span></h1>
+    <p class="lead">Las que yo usaría, para qué sirve cada una y las que no usaría. Al final te digo cómo saber cuál te conviene a ti.</p>
+    <div class="chips" role="group" aria-label="Filtrar tarjetas">
+      <button id="f-all" data-f="all" aria-pressed="true">Todas</button>
+      <button id="f-emp" data-f="Empezar" aria-pressed="false">Para empezar</button>
+      <button id="f-per" data-f="Personal" aria-pressed="false">Personales</button>
+      <button id="f-neg" data-f="Negocio" aria-pressed="false">Para negocio</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px max(5vw,18px) 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(84vw,380px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:14px}
+.slide[hidden]{display:none}
+.card{aspect-ratio:1.586;border-radius:14px;padding:14px 16px;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 45%)}
+.card>*{position:relative;z-index:1}
+.card .bank{font-weight:700;font-size:12px;letter-spacing:.02em}
+.card .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3d98d,#b8913c)}
+.card .name{font-weight:600;font-size:15px}
+.card.di{color:#1b1a17}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft)}
+.tag{font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.tag.p{border-color:rgba(212,169,78,.5);color:var(--gold)}
+.slide h2{font-size:26px}
+.slide .use{margin:0;color:var(--ink)}
+.slide .fit{margin:0;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.slide .fit b{color:var(--ink);font-weight:600}
+.nav{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 16px 0}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;transition:.2s}
+.nav button:hover:not(:disabled){border-color:var(--ink)}
+.nav button:disabled{opacity:.3;cursor:default}
+#count{min-width:6ch;text-align:center;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
+<section aria-label="Tarjetas">
+  <div class="track" id="track" tabindex="0" aria-roledescription="carrusel"></div>
+  <div class="nav">
+    <button id="prev" aria-label="Tarjeta anterior">←</button>
+    <span id="count" aria-live="polite">1 / 13</span>
+    <button id="next" aria-label="Tarjeta siguiente">→</button>
+  </div>
+</section>
+
+<style>
+.split h2{font-size:clamp(30px,5vw,40px);text-align:center}
+.split .sub{margin:12px auto 28px;max-width:30em;color:var(--soft);text-align:center}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:24px}
+summary small{display:block;font-size:14px;color:var(--soft);font-weight:400;letter-spacing:-.01em;margin-top:4px}
+summary .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s}
+details[open] .pm{transform:rotate(45deg);border-color:var(--gold);color:var(--gold)}
+details ul{list-style:none;margin:0;padding:0 0 18px}
+details li{padding:12px 0;border-top:1px solid var(--line);font-weight:600;letter-spacing:-.01em}
+details li:first-child{border-top:0}
+details li span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+</style>
+<section class="band split">
+  <div class="wrap">
+    <h2>¿Cuáles son <span class="g">para ti</span>?</h2>
+    <p class="sub">Si estás empezando, ve por las primeras. Las de negocio piden tener uno, aunque sea pequeño.</p>
+    <details id="d-emp">
+      <summary><div><h3>Para empezar</h3><small>Para construir tu crédito sin pagar de más</small></div><span class="pm" aria-hidden="true">+</span></summary>
+      <ul id="list-e"></ul>
+    </details>
+    <details id="d-per">
+      <summary><div><h3>Personales</h3><small>Para tu día a día y tus viajes</small></div><span class="pm" aria-hidden="true">+</span></summary>
+      <ul id="list-p"></ul>
+    </details>
+    <details id="d-neg">
+      <summary><div><h3>Para tu negocio</h3><small>Para los gastos que tu negocio ya tiene</small></div><span class="pm" aria-hidden="true">+</span></summary>
+      <ul id="list-n"></ul>
+    </details>
+  </div>
+</section>
+
+<style>
+.no{text-align:center}
+.no h2{font-size:clamp(30px,5vw,40px)}
+.no .sub{margin:12px auto 24px;max-width:30em;color:var(--soft)}
+.no ul{list-style:none;margin:0 auto;padding:0;max-width:760px;text-align:left}
+.no li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.no li:last-child{border-bottom:1px solid var(--line)}
+.no .x{grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1px solid rgba(236,233,226,.25);display:grid;place-items:center;color:var(--soft);font-size:14px;margin-top:2px}
+.no b{font-weight:600;letter-spacing:-.01em}
+.no span.r{color:var(--soft);font-size:15px}
+.quote{margin:40px auto 0;max-width:30em;font-size:clamp(22px,3.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.quote small{display:block;margin-top:10px;font-size:15px;font-weight:400;color:var(--soft);letter-spacing:-.01em}
+</style>
+<section class="band no">
+  <div class="wrap">
+    <h2>Las que <span class="g">no usaría</span></h2>
+    <p class="sub">Y por qué.</p>
+    <ul>
+      <li><span class="x" aria-hidden="true">✕</span><b>Credit One</b><span class="r">Te cobra anualidad por empezar a construir crédito, cuando puedes hacerlo gratis.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><b>Tarjeta de Macy's</b><span class="r">No abriría una tarjeta de crédito solo por un descuento, y menos en una tienda donde no compro seguido.</span></li>
+      <li><span class="x" aria-hidden="true">✕</span><b>Capital One QuicksilverOne</b><span class="r">¿Para qué pagar anualidad por cashback si otras te lo dan gratis?</span></li>
+    </ul>
+    <p class="quote">Si no puedes pagar lo que gastas con tu tarjeta, no uses ninguna.<small>El crédito es una herramienta para crecer, no para aparentar que tienes dinero.</small></p>
+  </div>
+</section>
+
+<style>
+.cta{text-align:center}
+.cta h2{font-size:clamp(34px,6vw,48px)}
+.cta p{max-width:28em;margin:16px auto 0;color:var(--soft);font-size:17px}
+.cta a.btn{display:flex;align-items:center;justify-content:center;max-width:420px;min-height:58px;margin:30px auto 0;padding:0 28px;border-radius:999px;background:var(--goldg);color:#19130a;font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none;box-shadow:0 10px 40px -12px rgba(212,169,78,.55);transition:transform .2s}
+.cta a.btn:hover{transform:translateY(-1px)}
+.cta .small{font-size:13px;margin-top:14px}
+footer{padding:28px max(5vw,18px) 40px;font-size:13px;color:rgba(236,233,226,.45);text-align:center;border-top:1px solid var(--line)}
+footer p{max-width:44em;margin:0 auto}
+</style>
+<section class="band cta">
+  <div class="wrap">
+    <h2>¿Cuál te conviene <span class="g">a ti</span>?</h2>
+    <p>Cada tarjeta sirve para algo distinto. La mejor para ti depende de tu crédito y de en qué gastas. Eso lo vemos juntos en una sesión 1 a 1.</p>
+    <a class="btn" id="cta" href="https://api.ourbiz-us.com/widget/booking/QplFl1JvOK9EX4zCf0jh" target="_blank" rel="noopener">Quiero saber cuál es la mía</a>
+    <p class="small">60 min por Zoom · En español · US$50, pago único</p>
+  </div>
+</section>
+<footer>
+  <p>Son mis opiniones sobre tarjetas que uso o usaría. No es una recomendación financiera ni una garantía de aprobación: la aprobación y los beneficios dependen de cada banco y de tu perfil. Las imágenes son ilustrativas. No soy asesor financiero, banco ni prestamista.</p>
+</footer>
+
+<script>
+{
+const C=[
+ {b:"Capital One",n:"Secured",t:"Empezar",bg:"linear-gradient(135deg,#1c2b3a,#47627c)",
+  u:"Para empezar a construir crédito en Estados Unidos. Dejas un depósito y ese depósito es tu línea de crédito.",
+  f:"no tienes historial de crédito todavía. Yo le pondría un depósito alto, unos US$5,000, para arrancar con una línea más grande."},
+ {b:"Chase",n:"Freedom Unlimited",t:"Empezar",bg:"linear-gradient(135deg,#123a7a,#3b74c4)",
+  u:"No tiene anualidad, te da cashback y empiezas tu relación con uno de los bancos más grandes de Estados Unidos.",
+  f:"ya tienes algo de crédito y quieres tu primera tarjeta buena sin pagar anualidad."},
+ {b:"Citi",n:"Double Cash",t:"Empezar",bg:"linear-gradient(135deg,#0c5c73,#3aa0b8)",
+  u:"No tiene anualidad y te devuelve hasta 2% de cashback, sin límite, en todo lo que compras.",
+  f:"quieres dinero de vuelta en todo sin pensar en categorías."},
+ {b:"American Express",n:"Gold",t:"Personal",bg:"linear-gradient(135deg,#b88a2e,#e8cd85)",di:1,
+  u:"Te da puntos extra en restaurantes y supermercados, donde más se te va el dinero cada semana.",
+  f:"gran parte de lo que gastas es comida, en casa o afuera."},
+ {b:"American Express",n:"Platinum",t:"Personal",bg:"linear-gradient(135deg,#a9aeb3,#eceef0)",di:1,
+  u:"Es la tarjeta de viajes: salas VIP en aeropuertos, créditos para viajes y puntos en vuelos.",
+  f:"viajas varias veces al año y quieres viajar mejor pagando menos."},
+ {b:"American Express",n:"Blue Business Cash",t:"Negocio",bg:"linear-gradient(135deg,#1f4f99,#5d8fd8)",
+  u:"Te devuelve dinero en las compras del negocio, automático en tu estado de cuenta. No cobra anualidad.",
+  f:"tu negocio está empezando y quieres algo simple."},
+ {b:"Capital One",n:"Spark Business",t:"Negocio",bg:"linear-gradient(135deg,#0c6340,#25a06a)",
+  u:"Tarjeta de negocio que te da recompensas en todo lo que gastas, sin categorías que memorizar.",
+  f:"quieres una sola tarjeta para todos los gastos del negocio."},
+ {b:"Chase",n:"Ink Business Premier",t:"Negocio",bg:"linear-gradient(135deg,#0d1b36,#2c4470)",
+  u:"Cashback alto en todo, y todavía más en compras grandes del negocio.",
+  f:"tu negocio hace compras grandes y pagas el saldo a tiempo."},
+ {b:"Chase",n:"Ink Business Preferred",t:"Negocio",bg:"linear-gradient(135deg,#132447,#3a5a91)",
+  u:"Puntos extra en viajes, envíos, internet, teléfono y publicidad en redes sociales.",
+  f:"pagas anuncios en Facebook o Instagram, o envías productos."},
+ {b:"Chase",n:"Ink Business Unlimited",t:"Negocio",bg:"linear-gradient(135deg,#2a3341,#5d6878)",
+  u:"El mismo cashback en todo lo que compras para el negocio. No cobra anualidad.",
+  f:"no quieres pensar en categorías: compras y te devuelve."},
+ {b:"Capital One",n:"Spark Cash",t:"Negocio",bg:"linear-gradient(135deg,#0a5a3a,#1e8d5d)",
+  u:"Cashback parejo y sin límite en todo lo del negocio.",
+  f:"tu negocio tiene gastos de todo tipo y quieres dinero de vuelta, no puntos."},
+ {b:"Capital One",n:"Spark Business Premier",t:"Negocio",bg:"linear-gradient(135deg,#08442c,#1a7a52)",
+  u:"Tarjeta de negocio de Capital One para negocios que mueven más dinero cada mes.",
+  f:"tu negocio ya gasta bastante con tarjeta cada mes."},
+ {b:"Capital One",n:"Venture X Business",t:"Negocio",bg:"linear-gradient(135deg,#0a2340,#1d4b7a)",
+  u:"Millas en todas las compras, salas VIP y crédito anual para viajes. Se paga completa cada mes.",
+  f:"viajas por trabajo y pagas todo cada mes."}
+];
+const tr=document.getElementById('track'),cnt=document.getElementById('count'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+tr.innerHTML=C.map(c=>`<article class="slide" data-t="${c.t}" aria-label="${c.b} ${c.n}">
+ <div class="card${c.di?' di':''}" style="background:${c.bg}"><span class="bank">${c.b}</span><span class="chip"></span><span class="name">${c.n}</span></div>
+ <div class="meta"><span class="tag${c.t==='Negocio'?'':' p'}">${{Empezar:'Para empezar',Personal:'Personal',Negocio:'Para negocio'}[c.t]}</span><span>${c.b}</span></div>
+ <h2>${c.n}</h2>
+ <p class="use">${c.u}</p>
+ <p class="fit"><b>Es para ti si</b> ${c.f}</p>
+</article>`).join('');
+const li=c=>`<li>${c.b} ${c.n}<span>${c.u.split('.')[0]}.</span></li>`;
+document.getElementById('list-e').innerHTML=C.filter(c=>c.t==='Empezar').map(li).join('');
+document.getElementById('list-p').innerHTML=C.filter(c=>c.t==='Personal').map(li).join('');
+document.getElementById('list-n').innerHTML=C.filter(c=>c.t==='Negocio').map(li).join('');
+const vis=()=>[...tr.querySelectorAll('.slide:not([hidden])')];
+let cur=0;
+const upd=()=>{const v=vis();const x=tr.scrollLeft+tr.clientWidth/2;let best=0,d=1e9;v.forEach((s,i)=>{const k=Math.abs(s.offsetLeft+s.offsetWidth/2-x);if(k<d){d=k;best=i}});cur=best;cnt.textContent=`${best+1} / ${v.length}`;pv.disabled=best===0;nx.disabled=best===v.length-1};
+const go=i=>{const v=vis();i=Math.max(0,Math.min(v.length-1,i));v[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'})};
+pv.addEventListener('click',()=>go(cur-1));nx.addEventListener('click',()=>go(cur+1));
+tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ tr.querySelectorAll('.slide').forEach(s=>s.hidden=!(b.dataset.f==='all'||s.dataset.t===b.dataset.f));
+ tr.scrollLeft=0;upd();
+}));
+const ds=[...document.querySelectorAll('details')];
+ds.forEach(d=>{
+ d.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')d.open=true});
+ d.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')d.open=false});
+ d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})});
+});
+const ro=new ResizeObserver(upd);ro.observe(tr);upd();
+}
+</script>
+</body>
+</html>
