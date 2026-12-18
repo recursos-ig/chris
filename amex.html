@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si eliges un banco, que sea Amex · Chris Chiong</title>
+<meta name="description" content="Por qué American Express es el banco para crear, crecer y disfrutar tu crédito, y la ruta que yo seguiría dentro de Amex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#ece9e2;--soft:rgba(236,233,226,.62);--line:rgba(236,233,226,.12);--panel:#141312;--gold:#d4a94e;--goldg:linear-gradient(90deg,#b8893a,#f1dfa8 50%,#c9973a)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0}
+p{margin:0}
+.g{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.06em}
+.band{padding-block:clamp(36px,6vw,64px);padding-inline:max(5vw,18px)}
+.wrap{max-width:760px;margin:0 auto}
+.kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+h2{font-size:clamp(30px,5vw,40px)}
+.sub{margin-top:12px;color:var(--soft);max-width:32em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* header */
+header{text-align:center}
+.who{font-size:13px;color:var(--soft);margin-bottom:18px}
+header h1{font-size:clamp(40px,8vw,60px)}
+header .sub{margin:16px auto 0;font-size:17px}
+.amex{margin:30px auto 0;width:min(84vw,340px);aspect-ratio:1.586;border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;isolation:isolate;color:#2a2416;display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  background:linear-gradient(135deg,#a07a34,#e9d39a 38%,#c49a48 62%,#f3e2b0 82%,#9c7430);
+  box-shadow:0 28px 46px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+.amex::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.amex::after{content:"";position:absolute;inset:-40% -60%;z-index:-1;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 48%,transparent 56%)}
+.amex b{font-size:12px;letter-spacing:.16em}
+.amex span{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em}
+.stats{display:flex;justify-content:center;gap:clamp(18px,5vw,44px);margin-top:28px}
+.stats div{text-align:center}
+.stats strong{display:block;font-size:30px;letter-spacing:-.03em}
+.stats small{color:var(--soft);font-size:13px}
+
+/* pills */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+
+/* one check */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.box .n{font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.box.hi{border-color:rgba(212,169,78,.45)}
+.box.hi .n{color:var(--gold)}
+.box h3{font-size:18px;margin-top:10px}
+.box p{color:var(--soft);font-size:14px;margin-top:4px}
+
+/* cards rows */
+.rows{margin-top:24px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.row h3{font-size:19px}
+.row p{color:var(--soft);font-size:14px;grid-column:1}
+.row .big{grid-row:1/span 2;grid-column:2;text-align:right;font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--gold)}
+.row .big small{display:block;font-size:12px;color:var(--soft);font-weight:400;letter-spacing:0}
+.note{margin-top:14px;font-size:13px;color:var(--soft)}
+
+/* gold */
+.goldbox{margin-top:24px;background:var(--panel);border:1px solid rgba(212,169,78,.35);border-radius:22px;padding:8px 20px}
+.goldbox .row:last-child{border-bottom:0}
+.goldbox .big{font-size:28px}
+.perks{margin-top:16px;color:var(--soft);font-size:14px}
+
+/* travel */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.grid4 .box h3{margin-top:0}
+
+/* route */
+.route{list-style:none;margin:26px 0 0;padding:0;counter-reset:s}
+.route li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:0 0 24px;position:relative}
+.route li::before{content:counter(s);grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--goldg);color:#1a150c;font-weight:700}
+.route li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:4px;width:2px;background:var(--line)}
+.route h3{font-size:19px;padding-top:10px}
+.route p{color:var(--soft);font-size:15px}
+.rule{margin-top:6px;padding:18px 20px;border-left:2px solid var(--gold);background:var(--panel);border-radius:0 16px 16px 0}
+.rule p{color:var(--soft);font-size:15px;margin-top:4px}
+
+/* quote + cta */
+.quote{text-align:center;font-size:clamp(24px,4.4vw,32px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
+.cta{text-align:center;border-top:1px solid var(--line)}
+.cta .sub{margin:12px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:26px;padding:0 30px;border-radius:999px;background:var(--goldg);color:#1a150c;font-weight:700;text-decoration:none;font-size:17px;box-shadow:0 14px 30px -14px rgba(212,169,78,.7);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btnnote{margin-top:12px;font-size:13px;color:var(--soft)}
+footer{padding:28px max(5vw,18px) 40px;color:var(--soft);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+footer p{max-width:620px;margin:0 auto}
+@media (max-width:420px){.duo,.grid4{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <p class="who">Chris Chiong · Crédito a tu favor</p>
+    <h1>Si eliges un banco,<br>que sea <span class="g">Amex</span></h1>
+    <p class="sub">Por qué American Express es el banco con el que yo crearía, haría crecer y disfrutaría mi crédito. Y la ruta que seguiría dentro de Amex.</p>
+    <div class="amex" aria-hidden="true">
+      <b>AMERICAN EXPRESS</b>
+      <span>•••• •••••• •2026<br>CHRIS CHIONG</span>
+    </div>
+    <div class="stats">
+      <div><strong>14+</strong><small>tipos de tarjetas</small></div>
+      <div><strong>0%</strong><small>hasta 12–15 meses</small></div>
+      <div><strong>1</strong><small>consulta, normalmente</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Por qué Amex</p>
+    <h2>No es una marca. <span class="g">Es un ecosistema.</span></h2>
+    <p class="sub">Amex tiene tarjetas para cada etapa: desde el que recién empieza hasta el empresario que factura millones. Cada una tiene un propósito.</p>
+    <div class="pills">
+      <span>Construir historial</span><span>Financiarte al 0%</span><span>Maximizar recompensas</span><span>Viajar con beneficios</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">La ventaja que pocos usan</p>
+    <h2>Un solo <span class="g">chequeo</span> de crédito</h2>
+    <p class="sub">Amex normalmente te revisa el crédito a fondo solo la primera vez. Después puedes pedir otras tarjetas, personales o de negocio, y por lo general no vuelve a hacer una consulta dura.</p>
+    <div class="duo">
+      <div class="box"><div class="n">1</div><h3>Primera tarjeta</h3><p>Una consulta dura, como en cualquier banco.</p></div>
+      <div class="box hi"><div class="n">0</div><h3>Las siguientes</h3><p>Normalmente sin nuevas consultas duras.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Financiamiento</p>
+    <h2>Crece con dinero del banco <span class="g">y sin intereses</span></h2>
+    <p class="sub">Tarjetas con 0% de interés al inicio, para invertir, pagar proveedores o mover tu negocio.</p>
+    <div class="rows">
+      <div class="row"><h3>Blue Business Plus</h3><p>2x puntos en todas tus compras.</p><div class="big">0%<small>12 meses</small></div></div>
+      <div class="row"><h3>Business Cash</h3><p>2% de cashback.</p><div class="big">0%<small>12 meses</small></div></div>
+      <div class="row"><h3>EveryDay</h3><p>Para uso personal.</p><div class="big">0%<small>15 meses</small></div></div>
+    </div>
+    <p class="note">Las tasas y promociones cambian seguido. Revisa siempre la página oficial de Amex antes de aplicar.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Recompensas</p>
+    <h2>Los puntos <span class="g">más generosos</span></h2>
+    <div class="rows">
+      <div class="row"><h3>Amex Gold</h3><p>Restaurantes y supermercados. Sin límite definido.</p><div class="big">4x</div></div>
+      <div class="row"><h3>Amex Platinum</h3><p>Vuelos y hoteles. Salas VIP y concierge 24/7.</p><div class="big">5x</div></div>
+      <div class="row"><h3>Amazon Business</h3><p>En Amazon. Ideal si vendes en línea.</p><div class="big">5%</div></div>
+      <div class="row"><h3>Centurion (Black)</h3><p>Privilegios exclusivos. Solo por invitación.</p><div class="big">1–2x</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Mi favorita</p>
+    <h2>Amex Gold: <span class="g">puntos en lo que ya gastas</span></h2>
+    <div class="goldbox">
+      <div class="row"><h3>Restaurantes y delivery</h3><p>Uber Eats, DoorDash y más, en todo el mundo.</p><div class="big">4x</div></div>
+      <div class="row"><h3>Supermercados en EE. UU.</h3><p>Hasta $25,000 al año.</p><div class="big">4x</div></div>
+      <div class="row"><h3>Vuelos</h3><p>Directo con la aerolínea o en amextravel.com.</p><div class="big">3x</div></div>
+      <div class="row"><h3>Todo lo demás</h3><p>Cada compra suma.</p><div class="big">1x</div></div>
+    </div>
+    <p class="perks">Además: créditos mensuales en restaurantes, Uber Cash, protección de compras, garantía extendida y seguro de alquiler de autos.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Viajar con Amex</p>
+    <h2>Millas, equipaje y noches <span class="g">sin pagar de tu bolsillo</span></h2>
+    <div class="grid4">
+      <div class="box"><h3>Primera clase</h3><p>Con tus puntos.</p></div>
+      <div class="box"><h3>Equipaje gratis</h3><p>En aerolíneas asociadas.</p></div>
+      <div class="box"><h3>Hoteles 5 estrellas</h3><p>Con upgrades automáticos.</p></div>
+      <div class="box"><h3>Salas VIP</h3><p>Centurion Lounge y Priority Pass.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kick">Mi ruta</p>
+    <h2>El orden en que <span class="g">yo lo haría</span></h2>
+    <ol class="route">
+      <li><h3>Empieza con la Blue Cash o la EveryDay</h3><p>Para abrir tu relación con Amex.</p></li>
+      <li><h3>A los 90 días, pide la Gold o la Business Gold</h3><p>Aquí empiezan los puntos fuertes.</p></li>
+      <li><h3>Sube tus límites</h3><p>Moviendo crédito entre tus tarjetas Amex.</p></li>
+      <li><h3>Usa tus puntos con estrategia</h3><p>Para viajar, hospedarte o invertir en experiencias.</p></li>
+    </ol>
+    <div class="rule">
+      <strong>La regla de oro</strong>
+      <p>Paga el 100% cada mes y usa menos del 9% de tu límite.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="quote">El crédito no es deuda. Es una herramienta.<br><span class="g">Y Amex es el mejor aliado para aprender a usarla.</span></p>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>¿Cuál es <span class="g">tu primera</span> Amex?</h2>
+    <p class="sub">Depende de tu crédito, de tus gastos y de si tienes negocio. En este video te explico cómo lo vemos contigo.</p>
+    <a class="btn" id="cta" href="https://chrischiong.com/asesoria">Ver el video <span aria-hidden="true">→</span></a>
+    <p class="btnnote">Asesoría 1:1 · 60 min por Zoom · En español</p>
+  </div>
+</section>
+
+<footer>
+  <p>Contenido educativo. No es una recomendación financiera ni una garantía de aprobación. Los productos, bonos, tasas y condiciones de los bancos cambian con frecuencia: revisa la información vigente del emisor antes de aplicar. No estoy afiliado a American Express. No soy asesor financiero, banco ni prestamista.</p>
+</footer>
+
+</body>
+</html>
